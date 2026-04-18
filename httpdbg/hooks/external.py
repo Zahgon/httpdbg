@@ -86,9 +86,7 @@ class WatcherSubprocessDirThread(threading.Thread):
                 self.records.groups.update(newrecords.groups)
 
     def run(self):
-        while self._running:
-            self.load_dump()
-            time.sleep(self.delay)
+        pass
 
     def shutdown(self):
         self._running = False

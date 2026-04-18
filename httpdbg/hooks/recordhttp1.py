@@ -18,63 +18,27 @@ class HTTP1RecordReqResp(HTTPRecordReqResp):
 
     @property
     def rawheaders(self) -> bytes:
-        if not self._rawheaders:
-            sep = self.rawdata.find(b"\r\n\r\n")
-            if sep > -1:
-                self._rawheaders = self.rawdata[:sep]
-        return self._rawheaders
+        pass
 
     @property
     def headers(self) -> list[HTTPDBGHeader]:
-        if not self._headers:
-            if self.rawheaders:
-                for header in self.rawheaders[self.rawheaders.find(b"\r\n") :].split(
-                    b"\r\n"
-                ):
-                    sh = header.split(b":")
-                    name = sh[0]
-                    value = b":".join(sh[1:])
-                    if name:
-                        self._headers.append(
-                            HTTPDBGHeader(name.decode().strip(), value.decode().strip())
-                        )
-        return self._headers
+        pass
 
     @property
     def content(self) -> bytes:
-        rawdata = bytes()
-
-        sep = self.rawdata.find(b"\r\n\r\n")
-        if sep > -1:
-            rawcontent = self.rawdata[sep + 4 :]
-
-            content_length = self.get_header("Content-Length")
-
-            if content_length:
-                rawdata = rawcontent[: min(len(rawcontent), int(content_length))]
-            elif "chunked" in self.get_header("Transfer-Encoding", "").lower():
-                rawdata = chunked_to_bytes(rawcontent)
-            else:
-                rawdata = rawcontent
-
-        return rawdata
+        pass
 
     @property
     def preview(self):
-        return generate_preview(
-            self.content,
-            self.get_header("Content-Type"),
-            self.get_header("Content-Encoding"),
-        )
+        pass
 
     @property
     def rawdata(self) -> bytes:
-        return self._rawdata
+        pass
 
     @rawdata.setter
     def rawdata(self, value: bytes):
-        self.last_update = datetime.datetime.now(datetime.timezone.utc)
-        self._rawdata = value
+        pass
 
 
 class HTTP1RecordRequest(HTTPRecordRequest, HTTP1RecordReqResp):
@@ -97,15 +61,11 @@ class HTTP1RecordRequest(HTTPRecordRequest, HTTP1RecordReqResp):
 
     @property
     def uri(self) -> str:
-        if not self._uri:
-            self._parse_first_line()
-        return self._uri.decode()
+        pass
 
     @property
     def protocol(self) -> str:
-        if not self._protocol:
-            self._parse_first_line()
-        return self._protocol.decode()
+        pass
 
 
 class HTTP1RecordResponse(HTTPRecordResponse, HTTP1RecordReqResp):
@@ -122,21 +82,15 @@ class HTTP1RecordResponse(HTTPRecordResponse, HTTP1RecordReqResp):
 
     @property
     def protocol(self) -> str:
-        if not self._protocol:
-            self._parse_first_line()
-        return self._protocol.decode()
+        pass
 
     @property
     def status_code(self) -> int:
-        if not self._status_code:
-            self._parse_first_line()
-        return int(self._status_code.decode()) if self._status_code else 0
+        pass
 
     @property
     def message(self) -> str:
-        if not self._message:
-            self._parse_first_line()
-        return self._message.decode()
+        pass
 
 
 class HTTP1Record(HTTPRecord):
@@ -154,25 +108,11 @@ class HTTP1Record(HTTPRecord):
 
     @property
     def url(self) -> str:
-        if not self._url:
-            address = self.request.get_header("host").split(":") or self.address
-            host = address[0]
-            port = address[1] if len(address) == 2 else None
-            sport = ""
-            if self.ssl:
-                scheme = "https"
-                if port:
-                    sport = f":{port}" if port != "443" else ""
-            else:
-                scheme = "http"
-                if port:
-                    sport = f":{port}" if port != "80" else ""
-            self._url = f"{scheme}://{host}{sport}{self.request.uri}"
-        return self._url
+        pass
 
     @url.setter
     def url(self, value: str) -> None:
-        self._url = value
+        pass
 
     def receive_data(self, data: bytes):
         if self.is_client:

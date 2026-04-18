@@ -43,7 +43,7 @@ class HTTPRecordRequest(HTTPRecordReqResp, ABC):
 
     @property
     def cookies(self) -> list[HTTPDBGCookie]:
-        return list_cookies_headers_request_simple_cookies(self.headers)
+        pass
 
     @property
     @abstractmethod
@@ -65,7 +65,7 @@ class HTTPRecordResponse(HTTPRecordReqResp, ABC):
 
     @property
     def cookies(self) -> list[HTTPDBGCookie]:
-        return list_cookies_headers_response_simple_cookies(self.headers)
+        pass
 
     @property
     @abstractmethod
@@ -122,7 +122,7 @@ class HTTPRecord(ABC):
 
     @property
     def urlext(self) -> str:
-        return self.url[len(self.netloc) :]
+        pass
 
     @property
     def method(self) -> str:
@@ -130,38 +130,23 @@ class HTTPRecord(ABC):
 
     @property
     def status_code(self) -> int:
-        if self.exception:
-            return -1
-        else:
-            return self.response.status_code if self.response.status_code else 0
+        pass
 
     @property
     def reason(self) -> str:
-        desc = "in progress"
-        if self.response.message:
-            desc = self.response.message
-        elif self.exception is not None:
-            desc = getattr(type(self.exception), "__name__", str(type(self.exception)))
-        return desc
+        pass
 
     @property
     def netloc(self) -> str:
-        url = urlparse(self.url)
-        return f"{url.scheme}://{url.netloc}"
+        pass
 
     @property
     def in_progress(self) -> bool:
-        try:
-            length = int(self.response.get_header("Content-Length", "0"))
-            if length:
-                return len(self.response.content) < length
-        except Exception:
-            pass
-        return False
+        pass
 
     @property
     def last_update(self) -> datetime.datetime:
-        return max(self.request.last_update, self.response.last_update)
+        pass
 
     @abstractmethod
     def receive_data(self, data: bytes):
@@ -173,7 +158,4 @@ class HTTPRecord(ABC):
 
     @property
     def protocol(self) -> str:
-        if self.response.protocol == self.request.protocol:
-            return self.request.protocol
-        else:
-            return f"{self.request.protocol} -> {self.response.protocol}"
+        pass

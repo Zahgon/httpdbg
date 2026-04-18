@@ -17,29 +17,23 @@ class HTTP2RecordReqResp(HTTPRecordReqResp):
 
     @property
     def content(self) -> bytes:
-        return self._content
+        pass
 
     @content.setter
     def content(self, value: bytes):
-        self.last_update = datetime.datetime.now(datetime.timezone.utc)
-        self._content = value
+        pass
 
     @property
     def headers(self) -> list[HTTPDBGHeader]:
-        return self._headers
+        pass
 
     @headers.setter
     def headers(self, values: list[tuple[bytes, bytes]]) -> None:
-        for header in values:
-            self._headers.append(HTTPDBGHeader(header[0].decode(), header[1].decode()))
+        pass
 
     @property
     def preview(self):
-        return generate_preview(
-            self.content,
-            self.get_header("Content-Type"),
-            self.get_header("Content-Encoding"),
-        )
+        pass
 
 
 class HTTP2RecordRequest(HTTPRecordRequest, HTTP2RecordReqResp):
@@ -50,26 +44,26 @@ class HTTP2RecordRequest(HTTPRecordRequest, HTTP2RecordReqResp):
 
     @property
     def uri(self) -> str:
-        return self.get_header(":path")
+        pass
 
     @property
     def protocol(self) -> str:
-        return "HTTP/2"
+        pass
 
 
 class HTTP2RecordResponse(HTTPRecordResponse, HTTP2RecordReqResp):
 
     @property
     def protocol(self) -> str:
-        return "HTTP/2"
+        pass
 
     @property
     def status_code(self) -> int:
-        return int(self.get_header(":status", "0"))
+        pass
 
     @property
     def message(self) -> str:
-        return HTTP_STATUS_CODE_MESSAGE.get(self.status_code, "")
+        pass
 
 
 class HTTP2Record(HTTPRecord):
@@ -87,18 +81,11 @@ class HTTP2Record(HTTPRecord):
 
     @property
     def url(self) -> str:
-        if not self._url:
-            self._url = (
-                self.request.get_header(":scheme")
-                + "://"
-                + self.request.get_header(":authority")
-                + self.request.uri
-            )
-        return self._url
+        pass
 
     @url.setter
     def url(self, value: str) -> None:
-        self._url = value
+        pass
 
     def receive_data(self, data: bytes):
         if self.is_client:

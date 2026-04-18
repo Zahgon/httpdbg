@@ -28,21 +28,7 @@ class HttpdbgRecorder:
         self.records: Union[HTTPRecords, None] = None
 
     def _save_to_disk_loop(self):
-        while self._running:
-            try:
-                self.save_to_disk()
-            except RuntimeError as ex:
-                if "dictionary changed size during iteration" in str(ex):
-                    # This happens because some new requests are recorded (or existing ones updated) while
-                    # trying to save the HTTPRecords object on the disk to share it with the main process.
-                    # Here we can ignore that exception, because this is only a best effort attempt to refresh
-                    # the web interface. A last save is done before to exit the process.
-                    logger().info(
-                        "MultiProcess - _save_to_disk_loop - RuntimeError - dictionary changed size during iteration"
-                    )
-                else:
-                    raise
-            time.sleep(1)
+        pass
 
     def save_to_disk(self):
         if self.records and len(self.records.requests) > 0:

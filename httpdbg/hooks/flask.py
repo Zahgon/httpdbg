@@ -14,21 +14,7 @@ from httpdbg.records import HTTPRecords
 
 def set_hook_flask_endpoint(records: HTTPRecords, method: Callable):
 
-    @wraps(
-        method
-    )  # to avoid AssertionError: View function mapping is overwriting an existing endpoint function: hook
-    def hook(*args, **kwargs):
-
-        with httpdbg_endpoint(
-            records,
-            method,
-            *args,
-            **kwargs,
-        ):
-            ret = method(*args, **kwargs)
-        return ret
-
-    return hook
+    pass
 
 
 def set_hook_flask_add_url_rule(
@@ -37,31 +23,7 @@ def set_hook_flask_add_url_rule(
     already_mapped: dict[Callable, Callable],
 ):
 
-    def hook(*args, **kwargs):
-
-        callargs = getcallargs(method, *args, **kwargs)
-
-        param = "view_func"
-
-        if param in callargs:
-            original_view_func = callargs[param]
-            if original_view_func not in already_mapped:
-                callargs[param] = decorate(
-                    records, callargs[param], set_hook_flask_endpoint
-                )
-                already_mapped[original_view_func] = callargs[param]
-            else:
-                callargs[param] = already_mapped[original_view_func]
-
-            args = tuple(
-                callargs[param] if x == original_view_func else x for x in args
-            )
-            if param in kwargs:
-                kwargs[param] = callargs[param]
-
-        return method(*args, **kwargs)
-
-    return hook
+    pass
 
 
 def set_hook_flask_register_error_handler(
@@ -70,31 +32,7 @@ def set_hook_flask_register_error_handler(
     already_mapped: dict[Callable, Callable],
 ):
 
-    def hook(*args, **kwargs):
-
-        callargs = getcallargs(method, *args, **kwargs)
-
-        param = "f"
-
-        if param in callargs:
-            original_view_func = callargs[param]
-            if original_view_func not in already_mapped:
-                callargs[param] = decorate(
-                    records, callargs[param], set_hook_flask_endpoint
-                )
-                already_mapped[original_view_func] = callargs[param]
-            else:
-                callargs[param] = already_mapped[original_view_func]
-
-            args = tuple(
-                callargs[param] if x == original_view_func else x for x in args
-            )
-            if param in kwargs:
-                kwargs[param] = callargs[param]
-
-        return method(*args, **kwargs)
-
-    return hook
+    pass
 
 
 @contextmanager

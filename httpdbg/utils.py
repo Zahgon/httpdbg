@@ -36,7 +36,7 @@ class HTTPDBGCookie(object):
         return str(self)
 
     def to_json(self) -> dict:
-        return {"name": self.name, "value": self.value, "attributes": self.attributes}
+        pass
 
     def __eq__(self, other) -> bool:
         if type(other) is HTTPDBGCookie:
@@ -64,7 +64,7 @@ class HTTPDBGHeader(object):
         return str(self)
 
     def to_json(self) -> dict:
-        return {"name": self.name, "value": self.value}
+        pass
 
     def __eq__(self, other) -> bool:
         if type(other) is HTTPDBGHeader:

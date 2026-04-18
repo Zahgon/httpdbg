@@ -47,7 +47,7 @@ class HTTPRecords:
 
     @property
     def unread(self) -> int:
-        return self.requests_already_loaded < len(self.requests)
+        pass
 
     def __getitem__(self, item: int) -> HTTPRecord:
         return list(self.requests.values())[item]
@@ -78,15 +78,11 @@ class HTTPRecords:
 
     @property
     def ignore(self) -> tuple[tuple[str, int], ...]:
-        return self._ignore
+        pass
 
     @ignore.setter
     def ignore(self, value) -> None:
-        self._ignore = value
-        self._tracerhttp1.ignore = value
+        pass
 
     def _print_for_debug(self):
-        for request in self.requests.values():
-            print(f"+ {request.url}")
-            print(f"  - initiator: {self.initiators[request.initiator_id].label}")
-            print(f"  - group: {self.groups[request.group_id].label}")
+        pass

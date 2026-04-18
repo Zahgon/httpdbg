@@ -36,7 +36,7 @@ class ServerThread(threading.Thread):
         self.port = port
 
         def http_request_handler(*args, **kwargs):
-            HttpbgHTTPRequestHandler(records, *args, **kwargs)
+            pass
 
         self.srv = HTTPServer((host, port), http_request_handler)
         records.ignore += (
@@ -44,7 +44,7 @@ class ServerThread(threading.Thread):
         )
 
     def run(self):
-        self.srv.serve_forever()
+        pass
 
     def shutdown(self):
         self.srv.shutdown()

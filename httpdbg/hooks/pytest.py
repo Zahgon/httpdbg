@@ -12,35 +12,11 @@ from httpdbg.records import HTTPRecords
 
 
 def set_hook_for_pytest_fixture(records: HTTPRecords, method: Callable):
-    def hook(*args, **kwargs):
-        logger().info("SET_HOOK_FOR_PYTEST_FIXTURE")
-        callargs = getcallargs(method, *args, **kwargs)
-
-        if "fixturefunc" in callargs:
-            with httpdbg_tag(
-                records, getattr(callargs["fixturefunc"], "__name__", "fixture")
-            ):
-                return method(*args, **kwargs)
-        else:
-            return method(*args, **kwargs)
-
-    return hook
+    pass
 
 
 def set_hook_for_pytest_runtest(records: HTTPRecords, method: Callable):
-    def hook(*args, **kwargs):
-        logger().info("SET_HOOK_FOR_PYTEST_RUNTEST")
-        callargs = getcallargs(method, *args, **kwargs)
-
-        if "item" in callargs:
-            full_label = getattr(callargs["item"], "nodeid", "unknown test")
-            label = getattr(callargs["item"], "name", "unknown test")
-            with httpdbg_group(records, label, full_label, updatable=False):
-                return method(*args, **kwargs)
-        else:
-            return method(*args, **kwargs)
-
-    return hook
+    pass
 
 
 @contextmanager

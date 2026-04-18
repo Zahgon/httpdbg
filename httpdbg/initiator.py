@@ -43,22 +43,7 @@ class Initiator:
             return False
 
     def to_json(self, full: bool = True) -> dict:
-        if full:
-            json = {
-                "id": self.id,
-                "label": self.label,
-                "short_stack": self.short_stack,
-                "stack": "\n".join(self.stack),
-                "tbegin": self.tbegin.isoformat(),
-            }
-        else:
-            json = {
-                "id": self.id,
-                "label": self.label,
-                "short_stack": self.short_stack,
-                "tbegin": self.tbegin.isoformat(),
-            }
-        return json
+        pass
 
 
 class Group:
@@ -70,30 +55,15 @@ class Group:
         self.tbegin: datetime.datetime = datetime.datetime.now(datetime.timezone.utc)
 
     def to_json(self) -> dict:
-        return {
-            "id": self.id,
-            "label": self.label,
-            "full_label": self.full_label,
-            "tbegin": self.tbegin.isoformat(),
-        }
+        pass
 
 
 def compatible_path(path: str) -> str:
-    p = path
-    if platform.system().lower() == "windows":
-        p = path.replace("/", "\\")
-    return p
+    pass
 
 
 def in_lib(line: str, packages: list[str] = None):
-    if not packages:
-        packages = ["requests", "httpx", "aiohttp", "urllib3"]
-    return any(
-        [
-            (compatible_path(f"/site-packages/{package}/") in line)
-            for package in packages
-        ]
-    )
+    pass
 
 
 def get_current_instruction(
